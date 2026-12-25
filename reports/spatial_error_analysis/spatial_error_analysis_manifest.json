@@ -1,0 +1,64 @@
+{
+    "analysis": "Spatial prediction error analysis",
+    "prediction_rows_analyzed": 847336,
+    "final_test_accessed": false,
+    "models_retrained": false,
+    "input_files": [
+        {
+            "name": "Unbuffered RF",
+            "path": "reports/spatial_validation/experiment_A_random_forest_spatial_oof_predictions.csv",
+            "records": 121048
+        },
+        {
+            "name": "Spatial Baselines",
+            "path": "reports/spatial_validation/spatial_baseline_oof_predictions.csv",
+            "records": 242096
+        },
+        {
+            "name": "100 km Buffer",
+            "path": "reports/spatial_validation/buffered_validation/buffered_100km_oof_predictions.csv",
+            "records": 121048
+        },
+        {
+            "name": "250 km Buffer",
+            "path": "reports/spatial_validation/buffered_validation_250km/buffered_250km_oof_predictions.csv",
+            "records": 121048
+        }
+    ],
+    "candidate_depths_km": [
+        0,
+        5,
+        10,
+        30,
+        33,
+        35
+    ],
+    "depth_tolerance_km": 0.01,
+    "top_errors_per_model_validation": 100,
+    "error_comparison_tolerance": 1e-06,
+    "validation_types": [
+        "100 km Buffer",
+        "250 km Buffer",
+        "Unbuffered"
+    ],
+    "models": [
+        "Geographic KNN",
+        "Global Median",
+        "Random Forest A"
+    ],
+    "actual_depth_consistency_check": "passed",
+    "prediction_integrity_check": "passed",
+    "signed_error_check": "passed",
+    "absolute_error_check": "passed",
+    "supplied_error_check": "passed",
+    "output_directory": "reports\\spatial_error_analysis",
+    "files": [
+        "overall_error_summary.csv",
+        "fold_error_summary.csv",
+        "depth_range_error_summary.csv",
+        "candidate_depth_error_summary.csv",
+        "top_100_prediction_errors.csv",
+        "geographic_cell_error_summary.csv",
+        "prediction_integrity_report.csv"
+    ]
+}

@@ -1,0 +1,13 @@
+experiment,model,status,detail
+A,random_forest,PASS,CV result and model file checked
+A,gradient_boosting,PASS,CV result and model file checked
+A,knn,PASS,CV result and model file checked
+AB,random_forest,PASS,CV result and model file checked
+AB,gradient_boosting,PASS,CV result and model file checked
+AB,knn,PASS,CV result and model file checked
+ABC,random_forest,PASS,CV result and model file checked
+ABC,gradient_boosting,PASS,CV result and model file checked
+ABC,knn,PASS,CV result and model file checked
+ABCD,random_forest,PASS,CV result and model file checked
+ABCD,gradient_boosting,PASS,CV result and model file checked
+ABCD,knn,PASS,CV result and model file checked

@@ -1,0 +1,5 @@
+radius_km,target_events,events_with_local_training,events_with_deep_training,events_without_deep_training,median_training_count,median_deep_training_count,median_deep_training_percentage
+100,2020,782,411,1609,0.0,0.0,0.0
+250,2020,1708,1554,466,176.0,13.0,23.58503685162008
+500,2020,2020,2020,0,2813.5,1058.0,36.538243538480565
+1000,2020,2020,2020,0,8087.0,2517.0,30.58185142838396

@@ -1,0 +1,194 @@
+{
+    "analysis_type": "descriptive_spatial_oof_cell_reliability",
+    "models_trained": false,
+    "hyperparameter_tuning_performed": false,
+    "final_test_accessed": false,
+    "source_data_or_input_reports_modified": false,
+    "new_output_reports_created": true,
+    "spatial_cells_or_folds_regenerated": false,
+    "inputs": {
+        "deep_event_support_details": "reports\\deep_spatial_oof_error_by_cell\\deep_event_support_details.csv",
+        "error_by_geographic_cell": "reports\\deep_spatial_oof_error_by_cell\\error_by_geographic_cell.csv"
+    },
+    "thresholds": {
+        "min_events_primary": 10,
+        "min_events_sensitivity": 20,
+        "support_radius_km": 250.0,
+        "high_mae_threshold_km": 250.0,
+        "low_mae_threshold_km": 200.0,
+        "limited_support_max_median_count": 15.0,
+        "limited_support_min_no_support_pct": 10.0
+    },
+    "counts": {
+        "total_deep_oof_events": 5639,
+        "total_cells": 72,
+        "cells_min10": 38,
+        "cells_min20": 31,
+        "cell_fold_groups_min10": 38,
+        "min10_cells_with_100pct_underprediction": 28
+    },
+    "min10_pattern_breakdown": {
+        "high_mae_no_nearby_deep_support": {
+            "cell_count": 8,
+            "cells": [
+                "16_21",
+                "12_23",
+                "14_71",
+                "16_58",
+                "13_23",
+                "16_67",
+                "16_59",
+                "17_66"
+            ],
+            "mae_min_km": 313.8416207624264,
+            "mae_max_km": 530.4241400048048
+        },
+        "high_mae_with_nearby_deep_support": {
+            "cell_count": 14,
+            "cells": [
+                "15_69",
+                "15_70",
+                "21_65",
+                "14_00",
+                "17_61",
+                "18_60",
+                "26_62",
+                "16_66",
+                "17_65",
+                "11_00",
+                "19_60",
+                "28_66",
+                "11_71",
+                "16_61"
+            ],
+            "mae_min_km": 252.18043934250343,
+            "mae_max_km": 474.2270386042964
+        },
+        "low_mae_limited_support": {
+            "cell_count": 7,
+            "cells": [
+                "27_64",
+                "25_62",
+                "10_71",
+                "27_65",
+                "24_63",
+                "26_63",
+                "25_63"
+            ],
+            "mae_min_km": 78.88098683303278,
+            "mae_max_km": 160.68044726383147
+        },
+        "low_mae_strong_support": {
+            "cell_count": 8,
+            "cells": [
+                "16_60",
+                "23_64",
+                "15_00",
+                "13_00",
+                "23_63",
+                "12_71",
+                "12_00",
+                "13_71"
+            ],
+            "mae_min_km": 27.993811699937112,
+            "mae_max_km": 162.59297143382926
+        },
+        "moderate_mae": {
+            "cell_count": 1,
+            "cells": [
+                "22_64"
+            ],
+            "mae_min_km": 211.92125632957087,
+            "mae_max_km": 211.92125632957087
+        }
+    },
+    "fold_consistency_summary": [
+        {
+            "fold": 1,
+            "sufficient_cells_min10": 7,
+            "total_events_in_min10_cells": 410,
+            "cell_mae_median_km": 397.44871556785984,
+            "cell_mae_min_km": 73.3717488387559,
+            "cell_mae_max_km": 509.48103875144676,
+            "event_weighted_mae_km": 192.64520864444097,
+            "high_mae_no_nearby_deep_support_cells": 3,
+            "high_mae_with_nearby_deep_support_cells": 1,
+            "low_mae_limited_support_cells": 1,
+            "low_mae_strong_support_cells": 2,
+            "moderate_mae_cells": 0
+        },
+        {
+            "fold": 2,
+            "sufficient_cells_min10": 6,
+            "total_events_in_min10_cells": 1633,
+            "cell_mae_median_km": 315.6988893496673,
+            "cell_mae_min_km": 147.88872789407847,
+            "cell_mae_max_km": 452.1527147795255,
+            "event_weighted_mae_km": 335.3729631385133,
+            "high_mae_no_nearby_deep_support_cells": 1,
+            "high_mae_with_nearby_deep_support_cells": 3,
+            "low_mae_limited_support_cells": 1,
+            "low_mae_strong_support_cells": 1,
+            "moderate_mae_cells": 0
+        },
+        {
+            "fold": 3,
+            "sufficient_cells_min10": 10,
+            "total_events_in_min10_cells": 639,
+            "cell_mae_median_km": 291.2204079316174,
+            "cell_mae_min_km": 28.139648485136576,
+            "cell_mae_max_km": 414.0770577690734,
+            "event_weighted_mae_km": 247.21523576694776,
+            "high_mae_no_nearby_deep_support_cells": 2,
+            "high_mae_with_nearby_deep_support_cells": 6,
+            "low_mae_limited_support_cells": 1,
+            "low_mae_strong_support_cells": 1,
+            "moderate_mae_cells": 0
+        },
+        {
+            "fold": 4,
+            "sufficient_cells_min10": 8,
+            "total_events_in_min10_cells": 2090,
+            "cell_mae_median_km": 113.19210825834324,
+            "cell_mae_min_km": 78.88098683303278,
+            "cell_mae_max_km": 530.4241400048047,
+            "event_weighted_mae_km": 131.90928027094043,
+            "high_mae_no_nearby_deep_support_cells": 1,
+            "high_mae_with_nearby_deep_support_cells": 1,
+            "low_mae_limited_support_cells": 3,
+            "low_mae_strong_support_cells": 2,
+            "moderate_mae_cells": 1
+        },
+        {
+            "fold": 5,
+            "sufficient_cells_min10": 7,
+            "total_events_in_min10_cells": 783,
+            "cell_mae_median_km": 254.73471793405966,
+            "cell_mae_min_km": 27.993811699937112,
+            "cell_mae_max_km": 455.23575376861874,
+            "event_weighted_mae_km": 108.64727745778595,
+            "high_mae_no_nearby_deep_support_cells": 1,
+            "high_mae_with_nearby_deep_support_cells": 3,
+            "low_mae_limited_support_cells": 1,
+            "low_mae_strong_support_cells": 2,
+            "moderate_mae_cells": 0
+        }
+    ],
+    "correlation_limitations": [
+        "Correlation results are descriptive cell-level associations.",
+        "Small numbers of geographic cells can make correlations unstable.",
+        "Neighboring 5x5 degree cells may be spatially dependent.",
+        "Cell-level aggregation can hide within-cell variation.",
+        "Ceiling clustering and tied values can limit correlation interpretation.",
+        "Correlation p-values are not confirmatory significance tests under spatial dependence.",
+        "No causal conclusion can be drawn from these descriptive associations."
+    ],
+    "outputs": {
+        "cell_reliability_all": "reports/deep_spatial_cell_reliability/cell_reliability_all.csv",
+        "cell_reliability_min10": "reports/deep_spatial_cell_reliability/cell_reliability_min10.csv",
+        "cell_reliability_min20": "reports/deep_spatial_cell_reliability/cell_reliability_min20.csv",
+        "cell_fold_reliability": "reports/deep_spatial_cell_reliability/cell_fold_reliability.csv",
+        "correlation_analysis": "reports/deep_spatial_cell_reliability/correlation_analysis.csv",
+        "analysis_manifest": "reports/deep_spatial_cell_reliability/analysis_manifest.json"
+    }
+}

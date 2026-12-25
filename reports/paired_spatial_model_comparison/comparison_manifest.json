@@ -1,0 +1,46 @@
+{
+  "analysis": "Paired spatial out-of-fold comparison: Experiment A Random Forest vs Geographic KNN",
+  "created_utc": "2026-12-21T12:40:21.532091+00:00",
+  "random_forest_input": "reports\\spatial_validation\\experiment_A_random_forest_spatial_oof_predictions.csv",
+  "baseline_input": "reports\\spatial_validation\\spatial_baseline_oof_predictions.csv",
+  "input_sha256": {
+    "random_forest": "f31ed9c7f6020feaff48252a082b702b8a3ba70241f4fced950887241c0f9303",
+    "geographic_knn_baseline": "ecb0b309a67fa94d633208f2a050f7acaa912ac1a887b472d1b3aba9caead317"
+  },
+  "selected_baseline_model": "Geographic KNN",
+  "join_keys": [
+    "event_id",
+    "fold"
+  ],
+  "join_validation": "one_to_one",
+  "paired_event_count": 121048,
+  "unmatched_rows": 0,
+  "actual_depth_mismatches": 0,
+  "spatial_cell_count": 1071,
+  "folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "deep_threshold_km_exclusive": 300.0,
+  "deep_event_count": 5639,
+  "minimum_total_cell_events_for_cell_summary": 10,
+  "bootstrap_repetitions": 2000,
+  "bootstrap_seed": 42,
+  "bootstrap_method": "paired_event_level_percentile_bootstrap",
+  "bootstrap_spatial_dependence_accounted_for": false,
+  "final_test_accessed": false,
+  "models_retrained": false,
+  "hyperparameters_tuned": false,
+  "cell_win_summary_min10": {
+    "minimum_total_events_per_cell": 10,
+    "eligible_cells": 514,
+    "cells_rf_lower_mae": 177,
+    "cells_knn_lower_mae": 337,
+    "cells_tied_mae": 0,
+    "median_cell_mae_difference_rf_minus_knn_km": 0.39941811932843047
+  },
+  "interpretation_note": "Negative MAE difference means Random Forest has lower absolute error; positive means Geographic KNN has lower absolute error. Cell-level summaries are descriptive and depend on cell sample size. Bootstrap intervals are exploratory event-level intervals and do not account for spatial dependence between nearby events. They should not be interpreted as definitive spatially independent confidence intervals."
+}

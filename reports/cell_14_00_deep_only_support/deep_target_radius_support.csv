@@ -1,0 +1,5 @@
+radius_km,deep_target_records,with_deep_training,without_deep_training,median_deep_training_count,median_all_training_count
+100,1312,291,1021,0.0,0.0
+250,1312,988,324,43.0,73.0
+500,1312,1312,0,1126.0,2213.0
+1000,1312,1312,0,2526.0,8106.0

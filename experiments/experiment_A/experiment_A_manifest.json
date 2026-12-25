@@ -1,0 +1,42 @@
+{
+    "experiment": "A",
+    "dataset": "data\\processed\\temporal_split\\development.csv",
+    "records": 121048,
+    "development_period": "2000-2017",
+    "features": [
+        "geo_x",
+        "geo_y",
+        "geo_z",
+        "magnitude",
+        "mag_type"
+    ],
+    "numeric_features": [
+        "geo_x",
+        "geo_y",
+        "geo_z",
+        "magnitude"
+    ],
+    "categorical_features": [
+        "mag_type"
+    ],
+    "target": "depth_km",
+    "validation": "TimeSeriesSplit",
+    "n_splits": 5,
+    "search_method": "RandomizedSearchCV",
+    "iterations_per_model": 5,
+    "scoring": "neg_mean_absolute_error",
+    "random_state": 42,
+    "working_memory_mb": 128,
+    "search_n_jobs": 1,
+    "models_run_this_execution": [
+        "gradient_boosting"
+    ],
+    "completed_models": [
+        "knn",
+        "random_forest",
+        "gradient_boosting"
+    ],
+    "final_test_used": false,
+    "best_model": "random_forest",
+    "best_cv_MAE_km": 22.61701425000559
+}

@@ -1,0 +1,42 @@
+{
+  "analysis": "Geographic KNN uncertainty diagnostics",
+  "created_utc": "2026-12-21T12:36:05.652570+00:00",
+  "input_file": "reports\\spatial_validation\\spatial_baseline_oof_predictions.csv",
+  "input_sha256": "ecb0b309a67fa94d633208f2a050f7acaa912ac1a887b472d1b3aba9caead317",
+  "model": "Geographic KNN",
+  "rows": 121048,
+  "unique_event_ids": 121048,
+  "folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "nominal_coverages": [
+    0.8,
+    0.9,
+    0.95
+  ],
+  "deep_threshold_km": 300.0,
+  "negative_actual_depth_records_preserved": 11,
+  "interval": "[prediction - q, prediction + q]",
+  "quantile": "Finite-sample order statistic at rank ceil((n_calibration + 1) * coverage), capped at n_calibration.",
+  "pooled_warning": "Descriptive only: the same OOF residuals calibrate and assess pooled intervals.",
+  "depth_band_warning": "Depth bands are assessment subgroups. Their intervals use pooled calibration residuals, not band-specific calibration.",
+  "cross_fold_warning": "The assessed fold is excluded from its own calibration. This remains an empirical diagnostic, not a guaranteed conformal coverage result. Spatial dependence and non-exchangeability may invalidate standard coverage guarantees.",
+  "final_test_accessed": false,
+  "model_training_performed": false,
+  "hyperparameter_tuning_performed": false,
+  "original_input_modified": false,
+  "new_output_reports_created": true,
+  "outputs": [
+    "pooled_residual_quantiles.csv",
+    "pooled_interval_coverage_overall.csv",
+    "pooled_interval_coverage_by_depth_band.csv",
+    "cross_fold_calibration_overall.csv",
+    "cross_fold_calibration_by_depth_band.csv",
+    "residual_distribution_by_depth_band.csv",
+    "residual_summary_all_vs_deep.csv"
+  ]
+}

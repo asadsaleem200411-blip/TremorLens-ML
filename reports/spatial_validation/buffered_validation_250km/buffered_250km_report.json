@@ -1,0 +1,114 @@
+{
+    "experiment": "250 km buffered spatial validation",
+    "buffer_km": 250.0,
+    "earth_radius_km": 6371.0088,
+    "buffer_rule": "Exclude a training event if its nearest validation event is at or within the buffer distance.",
+    "validation_method": "Existing verified 5-fold spatial GroupKFold assignments.",
+    "development_records": 121048,
+    "folds": 5,
+    "feature_experiment": "A",
+    "feature_columns": [
+        "geo_x",
+        "geo_y",
+        "geo_z",
+        "magnitude",
+        "mag_type"
+    ],
+    "random_forest_parameters": {
+        "model__n_estimators": 100,
+        "model__max_depth": 20,
+        "model__min_samples_split": 5,
+        "model__min_samples_leaf": 4,
+        "model__max_features": 0.7,
+        "model__n_jobs": 1
+    },
+    "knn_neighbors": 5,
+    "knn_prediction_method": "Arithmetic mean of the five nearest retained training-event depths using haversine distance.",
+    "random_forest_overall": {
+        "mae_km": 57.233549694485426,
+        "median_absolute_error_km": 22.633966792561797,
+        "within_20km_pct": 46.5393893331571
+    },
+    "geographic_knn_overall": {
+        "mae_km": 56.830822868614106,
+        "median_absolute_error_km": 20.179999999999996,
+        "within_20km_pct": 49.657986914281935
+    },
+    "buffer_retention_by_fold": [
+        {
+            "fold": 1,
+            "training_before_buffer": 96838,
+            "validation_records": 24210,
+            "excluded_training_records": 36417,
+            "retained_training_records": 60421,
+            "excluded_percentage": 37.606105041409364,
+            "retained_percentage": 62.393894958590636,
+            "minimum_nearest_validation_distance_km": 0.9089571642939027,
+            "maximum_nearest_validation_distance_km": 2003.2222840757634
+        },
+        {
+            "fold": 2,
+            "training_before_buffer": 96838,
+            "validation_records": 24210,
+            "excluded_training_records": 38711,
+            "retained_training_records": 58127,
+            "excluded_percentage": 39.97500981019847,
+            "retained_percentage": 60.02499018980152,
+            "minimum_nearest_validation_distance_km": 1.0202581624262446,
+            "maximum_nearest_validation_distance_km": 2353.1989869235595
+        },
+        {
+            "fold": 3,
+            "training_before_buffer": 96838,
+            "validation_records": 24210,
+            "excluded_training_records": 32390,
+            "retained_training_records": 64448,
+            "excluded_percentage": 33.4476135401392,
+            "retained_percentage": 66.5523864598608,
+            "minimum_nearest_validation_distance_km": 0.9089571642939027,
+            "maximum_nearest_validation_distance_km": 2780.422640549004
+        },
+        {
+            "fold": 4,
+            "training_before_buffer": 96839,
+            "validation_records": 24209,
+            "excluded_training_records": 32555,
+            "retained_training_records": 64284,
+            "excluded_percentage": 33.61765404434164,
+            "retained_percentage": 66.38234595565837,
+            "minimum_nearest_validation_distance_km": 1.0202581624262446,
+            "maximum_nearest_validation_distance_km": 2721.256628158814
+        },
+        {
+            "fold": 5,
+            "training_before_buffer": 96839,
+            "validation_records": 24209,
+            "excluded_training_records": 35399,
+            "retained_training_records": 61440,
+            "excluded_percentage": 36.55448734497465,
+            "retained_percentage": 63.44551265502535,
+            "minimum_nearest_validation_distance_km": 1.0184520399531574,
+            "maximum_nearest_validation_distance_km": 2910.055921183005
+        }
+    ],
+    "development_file_sha256": "4f5d81cae68db1fd76af45498f979e650ec404a68945f2ecb6ad73ec4616879b",
+    "random_forest_oof_file_sha256": "f31ed9c7f6020feaff48252a082b702b8a3ba70241f4fced950887241c0f9303",
+    "baseline_oof_file_sha256": "ecb0b309a67fa94d633208f2a050f7acaa912ac1a887b472d1b3aba9caead317",
+    "final_test_accessed": false,
+    "models_retrained": true,
+    "hyperparameter_tuning_performed": false,
+    "outputs": {
+        "fold_metrics": "reports\\spatial_validation\\buffered_validation_250km\\buffered_250km_fold_metrics.csv",
+        "oof_predictions": "reports\\spatial_validation\\buffered_validation_250km\\buffered_250km_oof_predictions.csv",
+        "retention_diagnostics": "reports\\spatial_validation\\buffered_validation_250km\\buffered_250km_retention_diagnostics.csv",
+        "summary": "reports\\spatial_validation\\buffered_validation_250km\\buffered_250km_summary.csv"
+    },
+    "limitations": [
+        "A 250 km buffer is an experimental sensitivity choice, not a universal scientific threshold.",
+        "Whole spatial cells are held out using existing fold assignments; nearby training records are additionally excluded using the geographic buffer.",
+        "The target is reported USGS depth, not independently verified true earthquake depth.",
+        "The final temporal test dataset was not accessed.",
+        "Buffered spatial validation measures spatial generalization and does not replace temporal validation."
+    ],
+    "duration_minutes": 6.27
+}

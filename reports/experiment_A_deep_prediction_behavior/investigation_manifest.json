@@ -1,0 +1,24 @@
+{
+    "analysis": "Experiment A deep prediction behavior",
+    "target_cell": "14_00",
+    "target_fold": 2,
+    "deep_threshold_km": 300.0,
+    "development_records": 121048,
+    "target_deep_records": 1312,
+    "other_deep_records": 4327,
+    "saved_model": "experiments\\experiment_A\\models\\random_forest_best.joblib",
+    "prediction_source": "reports\\spatial_validation\\experiment_A_random_forest_spatial_oof_predictions.csv",
+    "model_retrained": false,
+    "hyperparameter_tuning": false,
+    "final_test_accessed": false,
+    "original_datasets_modified": false,
+    "outputs": [
+        "actual_vs_predicted_distributions.csv",
+        "transformed_feature_importance.csv",
+        "aggregated_feature_importance.csv",
+        "feature_distributions_deep_events.csv",
+        "magnitude_type_comparison.csv",
+        "cell_14_00_deep_error_by_depth_band.csv"
+    ],
+    "interpretation_warning": "Random Forest impurity importance is descriptive, not causal. OOF predictions are used for performance comparisons. The saved model importance describes the final Experiment A fitted estimator, not each spatial fold."
+}

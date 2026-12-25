@@ -1,0 +1,223 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TremorLens ML | Earthquake Depth Estimator</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: #edf2f7;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+
+        main {
+            width: 100%;
+            max-width: 680px;
+            background: #1b2738;
+            border: 1px solid #34445b;
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .tag {
+            color: #67d5c2;
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        h1 { margin-bottom: 8px; }
+
+        .intro {
+            color: #b8c5d6;
+            line-height: 1.6;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 26px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #d7e0eb;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid #52647c;
+            background: #111c2b;
+            color: white;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: 0;
+            border-radius: 8px;
+            background: #36b8a5;
+            color: #071b1a;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled { opacity: 0.6; cursor: wait; }
+
+        #result {
+            display: none;
+            margin-top: 24px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #122f35;
+            border: 1px solid #267d75;
+        }
+
+        #prediction {
+            font-size: 32px;
+            font-weight: bold;
+            color: #67e2ce;
+            margin: 10px 0;
+        }
+
+        #message {
+            color: #c5d2df;
+            line-height: 1.5;
+            margin-top: 16px;
+        }
+
+        .warning {
+            color: #f1c987;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 520px) {
+            .grid { grid-template-columns: 1fr; }
+            main { padding: 22px; }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <div class="tag">MACHINE LEARNING PROJECT</div>
+    <h1>TremorLens ML</h1>
+    <p class="intro">
+        Spatially aware earthquake depth estimation using a
+        trained Random Forest machine learning model.
+    </p>
+
+    <form id="predictionForm">
+        <div class="grid">
+            <div>
+                <label for="latitude">Latitude (−90 to 90)</label>
+                <input id="latitude" type="number" min="-90" max="90"
+                       step="any" required placeholder="e.g. 34.0">
+            </div>
+
+            <div>
+                <label for="longitude">Longitude (−180 to 180)</label>
+                <input id="longitude" type="number" min="-180" max="180"
+                       step="any" required placeholder="e.g. 72.0">
+            </div>
+
+            <div>
+                <label for="magnitude">Magnitude</label>
+                <input id="magnitude" type="number" step="any"
+                       required placeholder="e.g. 5.5">
+            </div>
+
+            <div>
+                <label for="mag_type">Magnitude Type</label>
+                <input id="mag_type" type="text"
+                       required placeholder="e.g. mb">
+            </div>
+        </div>
+
+        <button id="submitButton" type="submit">
+            Estimate Earthquake Depth
+        </button>
+    </form>
+
+    <section id="result" aria-live="polite">
+        <div>Predicted catalogue-reported depth</div>
+        <div id="prediction">-- km</div>
+        <div id="message"></div>
+    </section>
+
+    <p class="warning">
+        Important: This is a machine learning estimate of
+        catalogue-reported earthquake depth. It is not a verified
+        physical depth or a replacement for an official earthquake
+        catalogue determination.
+    </p>
+</main>
+
+<script>
+    const form = document.getElementById("predictionForm");
+    const button = document.getElementById("submitButton");
+    const result = document.getElementById("result");
+    const prediction = document.getElementById("prediction");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        button.disabled = true;
+        button.textContent = "Estimating...";
+        result.style.display = "block";
+        prediction.textContent = "Please wait...";
+        message.textContent = "";
+
+        const data = {
+            latitude: Number(document.getElementById("latitude").value),
+            longitude: Number(document.getElementById("longitude").value),
+            magnitude: Number(document.getElementById("magnitude").value),
+            mag_type: document.getElementById("mag_type").value.trim()
+        };
+
+        try {
+            const response = await fetch("http://127.0.0.1:8000/predict", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+
+            const output = await response.json();
+
+            if (!response.ok) {
+                throw new Error(output.detail || "Prediction request failed.");
+            }
+
+            prediction.textContent = output.predicted_depth_km + " km";
+            message.textContent = output.note;
+
+        } catch (error) {
+            prediction.textContent = "Prediction unavailable";
+            message.textContent =
+                error.message + " Check that the FastAPI server is running.";
+        } finally {
+            button.disabled = false;
+            button.textContent = "Estimate Earthquake Depth";
+        }
+    });
+</script>
+</body>
+</html>

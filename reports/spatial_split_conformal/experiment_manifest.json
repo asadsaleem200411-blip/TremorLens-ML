@@ -1,0 +1,69 @@
+{
+  "experiment": "spatially_held_out_split_conformal_style_calibration",
+  "created_utc": "2026-12-24T04:02:25.064749+00:00",
+  "input_file": "data\\processed\\temporal_split\\development.csv",
+  "input_sha256": "4f5d81cae68db1fd76af45498f979e650ec404a68945f2ecb6ad73ec4616879b",
+  "input_rows": 121048,
+  "usable_development_rows": 121048,
+  "excluded_rows": 0,
+  "year_column": "event_year",
+  "output_directory": "reports\\spatial_split_conformal",
+  "development_period": [
+    2000,
+    2017
+  ],
+  "final_test_accessed": false,
+  "input_scope": "development_only_temporal_split",
+  "model": "Geographic KNN",
+  "neighbors": 5,
+  "distance_metric": "haversine",
+  "neighbor_aggregation": "unweighted_mean",
+  "spatial_grouping": {
+    "method": "floor latitude/longitude into 5-degree grid cells",
+    "grid_degrees": 5.0,
+    "group_exclusive_across_splits": true
+  },
+  "split_method": "two-stage GroupShuffleSplit",
+  "random_states": [
+    42,
+    43
+  ],
+  "nominal_train_calibration_assessment_target_proportions": [
+    0.6,
+    0.2,
+    0.2
+  ],
+  "actual_split": [
+    {
+      "split": "train",
+      "rows": 64719,
+      "occupied_5deg_cells": 643,
+      "year_min": 2000,
+      "year_max": 2017
+    },
+    {
+      "split": "calibration",
+      "rows": 34100,
+      "occupied_5deg_cells": 215,
+      "year_min": 2000,
+      "year_max": 2017
+    },
+    {
+      "split": "assessment",
+      "rows": 22229,
+      "occupied_5deg_cells": 215,
+      "year_min": 2000,
+      "year_max": 2017
+    }
+  ],
+  "split_integrity": {
+    "all_usable_rows_assigned_once": true,
+    "overlapping_row_indices": false,
+    "overlapping_spatial_groups": false
+  },
+  "calibration_score": "absolute residual",
+  "quantile_method": "finite-sample order statistic ceil((n+1)*(1-alpha))",
+  "interval_form": "prediction +/- calibration quantile",
+  "coverage_claim": "Empirical spatial holdout assessment only; no guaranteed marginal or conditional coverage is claimed because spatial group exchangeability is not established.",
+  "important_note": "Actual-depth-band coverage is post-hoc diagnostic only; actual depth is unavailable at prediction time."
+}

@@ -1,0 +1,61 @@
+{
+    "development_records": 121048,
+    "folds": 5,
+    "baseline_fold_labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    "rf_fold_labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    "buffer_distances_km": [
+        100,
+        250,
+        500
+    ],
+    "earth_radius_km": 6371.0088,
+    "fold_assignment_equivalent": true,
+    "fold_reference": "Random Forest OOF assignments",
+    "final_test_accessed": false,
+    "buffer_definition": "A training event is excluded when its nearest validation event is at or within the specified great-circle distance.",
+    "results": [
+        {
+            "buffer_km": 100,
+            "total_training_before_buffer": 484192,
+            "total_excluded": 59912,
+            "total_retained": 424280,
+            "excluded_percentage": 12.373603859625934,
+            "retained_percentage": 87.62639614037407
+        },
+        {
+            "buffer_km": 250,
+            "total_training_before_buffer": 484192,
+            "total_excluded": 175472,
+            "total_retained": 308720,
+            "excluded_percentage": 36.24016918908202,
+            "retained_percentage": 63.75983081091798
+        },
+        {
+            "buffer_km": 500,
+            "total_training_before_buffer": 484192,
+            "total_excluded": 322259,
+            "total_retained": 161933,
+            "excluded_percentage": 66.5560356222325,
+            "retained_percentage": 33.4439643777675
+        }
+    ],
+    "limitations": [
+        "This is a buffer-size diagnostic, not model evaluation.",
+        "No model was fitted during this diagnostic.",
+        "The nearest-validation-event definition is used.",
+        "The diagnostic does not establish tectonic-region independence.",
+        "No final test records were accessed."
+    ]
+}

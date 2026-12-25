@@ -1,0 +1,37 @@
+{
+    "analysis": "Deep spatial generalization",
+    "development_records": 121048,
+    "deep_event_records": 5639,
+    "deep_threshold_km": 300.0,
+    "minimum_cell_sample_size": 10,
+    "radii_km": [
+        100,
+        250,
+        500,
+        1000
+    ],
+    "spatial_folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    "prediction_column": "predicted_depth_km",
+    "event_ids_match_exactly": true,
+    "spatial_cell_validation_passed": true,
+    "support_records_match_deep_events": true,
+    "models_trained": false,
+    "hyperparameter_tuning": false,
+    "final_test_accessed": false,
+    "original_datasets_modified": false,
+    "new_output_reports_created": true,
+    "outputs": [
+        "deep_cell_performance.csv",
+        "deep_cell_training_support.csv",
+        "deep_cell_performance_and_support.csv",
+        "deep_event_training_support_records.csv",
+        "deep_cell_error_quartile_comparison.csv"
+    ],
+    "method_note": "For each validation fold, geographic training support is measured using development records assigned to the other spatial folds. Distances use haversine geometry and Earth radius 6371.0088 km. Deep events are defined as actual catalogue depths above 300 km. Cell-level results with fewer than 10 deep events should not be used for strong comparisons. These are descriptive spatial OOF results, not final temporal test performance or causal evidence."
+}

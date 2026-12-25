@@ -1,0 +1,26 @@
+{
+    "analysis": "Deep earthquake training coverage",
+    "development_records": 121048,
+    "prediction_records": 121048,
+    "deep_depth_threshold_km": 300.0,
+    "deep_event_records": 5639,
+    "spatial_folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    "distance_thresholds_km": [
+        100,
+        250,
+        500,
+        1000
+    ],
+    "target_cell": "14_00",
+    "final_test_accessed": false,
+    "models_retrained": false,
+    "source_data_modified": false,
+    "method": "Reconstruct each spatial fold's training set by excluding that fold's validation events; calculate nearest deep training-event distances using haversine BallTree.",
+    "output_directory": "reports\\deep_training_coverage"
+}

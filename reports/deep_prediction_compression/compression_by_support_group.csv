@@ -1,0 +1,4 @@
+support_group,records,actual_median_km,predicted_median_km,prediction_bias_km,MAE_km,MedAE_km,underprediction_pct,nearest_deep_training_km_median,local_all_training_median_depth_km_median,local_deep_training_median_depth_km_median,nearest10_deep_training_median_depth_km_median,local_deep_training_count_250km_median,actual_minus_local_deep_median_km_median
+Nearby deep support; different local depth,1667,500.0,310.7628868808968,-198.23703818172234,209.03720300729233,196.61839580177252,89.62207558488302,102.5207222051598,10.0,539.5,533.8,187.0,-51.10000000000002
+Nearby deep support; similar local depth,3082,542.55,378.872987847422,-170.88447606212213,175.50622113830252,166.85477939935893,84.94484101232965,62.2485977448067,10.0,536.21,538.02,371.5,3.5599999999999454
+No deep support within 250 km,890,525.0,172.7478052487717,-316.2369984288644,316.2369984288644,338.91311495646306,100.0,282.53618925881915,10.0,,544.3,0.0,

@@ -1,0 +1,23 @@
+{
+    "script": "inspect_experiment_A_random_forest_trees.py",
+    "model_path": "D:\\Project 2\\TremorLens-ML\\experiments\\experiment_A\\models\\random_forest_best.joblib",
+    "dataset_path": "D:\\Project 2\\TremorLens-ML\\data\\processed\\model_dataset\\model_dataset.csv",
+    "development_records": 121048,
+    "deep_records": 5639,
+    "deep_percentage": 4.65848258542066,
+    "number_of_trees": 100,
+    "sample_size": 20000,
+    "sample_random_state": 42,
+    "features": [
+        "geo_x",
+        "geo_y",
+        "geo_z",
+        "magnitude",
+        "mag_type"
+    ],
+    "models_trained": false,
+    "hyperparameter_tuning": false,
+    "final_test_accessed": false,
+    "predictions_are_in_sample": true,
+    "interpretation": "Tree and leaf inspection is descriptive. Predictions on development rows are in-sample because the saved pipeline was fitted on the complete development dataset."
+}

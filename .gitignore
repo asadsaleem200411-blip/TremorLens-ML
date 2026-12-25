@@ -1,0 +1,47 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+artifacts/*
+!artifacts/.gitkeep
+*.joblib
+*.pkl
+.DS_Store
+.vscode/
+.idea/
+
+# Frontend dependencies and build output
+node_modules/
+frontend-app/node_modules/
+frontend-app/dist/
+frontend-app/.vite/
+
+# Local backups and temporary archives
+*.bak
+*.backup
+*_backup.py
+*.zip
+
+# Frontend temporary files
+frontend-app/src.pre_redesign/
+frontend-app/*map*.py
+frontend-app/prepare_map_patch.py
+frontend-app/cls
+
+# Timestamped pre-change snapshots
+*.before-*
+*.recovered-*
+
+# Accidental terminal output
+frontend-app/cls
+
+# Local review artifacts and experiment recovery backups
+/cls
+/backend_map_patch.diff
+/experiments/experiment_ABC/backup_before_manifest_repair/
+/experiments/experiment_ABCD/experiment_ABCD_manifest_backup_20261224_095430.json

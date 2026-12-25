@@ -1,0 +1,113 @@
+{
+  "overall": {
+    "experiment": "A",
+    "model": "random_forest",
+    "validation_method": "5-fold GroupKFold by 5-degree geographic cells",
+    "development_records": 121048,
+    "occupied_spatial_cells": 1071,
+    "mae_km": 40.017833409276754,
+    "median_absolute_error_km": 18.466156312056157,
+    "within_20km_pct": 52.30569691362105,
+    "folds": 5,
+    "final_test_accessed": false,
+    "models_retrained": true,
+    "hyperparameter_tuning_performed": false
+  },
+  "fold_metrics": [
+    {
+      "fold": 1,
+      "train_records": 96838,
+      "validation_records": 24210,
+      "train_cells": 858,
+      "validation_cells": 213,
+      "overlapping_cells": 0,
+      "mae_km": 32.74843230416289,
+      "median_absolute_error_km": 16.706403774990825,
+      "within_20km_pct": 55.353159851301115,
+      "fit_seconds": 132.70925068855286,
+      "validation_depth_min_km": -1.77,
+      "validation_depth_median_km": 34.0,
+      "validation_depth_max_km": 669.6
+    },
+    {
+      "fold": 2,
+      "train_records": 96838,
+      "validation_records": 24210,
+      "train_cells": 856,
+      "validation_cells": 215,
+      "overlapping_cells": 0,
+      "mae_km": 51.39428199382627,
+      "median_absolute_error_km": 18.612988186503035,
+      "within_20km_pct": 52.300702189178025,
+      "fit_seconds": 133.21176743507385,
+      "validation_depth_min_km": -0.1,
+      "validation_depth_median_km": 33.0,
+      "validation_depth_max_km": 700.9
+    },
+    {
+      "fold": 3,
+      "train_records": 96838,
+      "validation_records": 24210,
+      "train_cells": 856,
+      "validation_cells": 215,
+      "overlapping_cells": 0,
+      "mae_km": 37.546645515247256,
+      "median_absolute_error_km": 19.36962747774956,
+      "within_20km_pct": 50.693928128872365,
+      "fit_seconds": 136.5930140018463,
+      "validation_depth_min_km": -0.553,
+      "validation_depth_median_km": 30.6,
+      "validation_depth_max_km": 678.0
+    },
+    {
+      "fold": 4,
+      "train_records": 96839,
+      "validation_records": 24209,
+      "train_cells": 857,
+      "validation_cells": 214,
+      "overlapping_cells": 0,
+      "mae_km": 48.38699041007875,
+      "median_absolute_error_km": 24.87374169118165,
+      "within_20km_pct": 44.148870254863894,
+      "fit_seconds": 132.76618695259094,
+      "validation_depth_min_km": -0.4,
+      "validation_depth_median_km": 33.0,
+      "validation_depth_max_km": 700.5
+    },
+    {
+      "fold": 5,
+      "train_records": 96839,
+      "validation_records": 24209,
+      "train_cells": 857,
+      "validation_cells": 214,
+      "overlapping_cells": 0,
+      "mae_km": 30.01274925069532,
+      "median_absolute_error_km": 15.412152655404448,
+      "within_20km_pct": 59.03176504605725,
+      "fit_seconds": 131.90059781074524,
+      "validation_depth_min_km": -2.261,
+      "validation_depth_median_km": 30.0,
+      "validation_depth_max_km": 691.6
+    }
+  ],
+  "model_parameters": {
+    "model__n_estimators": 100,
+    "model__max_depth": 20,
+    "model__min_samples_split": 5,
+    "model__min_samples_leaf": 4,
+    "model__max_features": 0.7,
+    "model__n_jobs": 1
+  },
+  "feature_columns": [
+    "geo_x",
+    "geo_y",
+    "geo_z",
+    "magnitude",
+    "mag_type"
+  ],
+  "input_file": "data\\processed\\temporal_split\\development.csv",
+  "input_sha256": "4f5d81cae68db1fd76af45498f979e650ec404a68945f2ecb6ad73ec4616879b",
+  "spatial_grid_size_degrees": 5.0,
+  "spatial_group_label_format": "zero-padded latitude_longitude bins",
+  "note": "All predictions are out-of-fold predictions. Each fold's model and preprocessing pipeline were fitted only on that fold's training rows. Whole 5-degree cells were held out, but adjacent cells may be close. This is spatial-cell validation, not buffered spatial validation. The final test dataset was not accessed."
+}

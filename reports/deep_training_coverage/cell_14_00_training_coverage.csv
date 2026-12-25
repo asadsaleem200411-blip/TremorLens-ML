@@ -1,0 +1,2 @@
+fold,cell_deep_validation_records,training_deep_records,nearest_training_deep_median_km,nearest_training_deep_p90_km,within_100km_pct,within_250km_pct,within_500km_pct,within_1000km_pct
+2,1312,3993,221.23157329620878,268.07133228700593,22.179878048780488,75.3048780487805,100.0,100.0

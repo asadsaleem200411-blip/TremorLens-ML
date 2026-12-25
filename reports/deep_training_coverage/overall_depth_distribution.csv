@@ -1,0 +1,3 @@
+group,records,deep_records,deep_percentage,mean_depth_km,median_depth_km,p90_depth_km,maximum_depth_km
+All development records,121048,5639,4.65848258542066,65.81702953373869,33.0,147.4,700.9
+Deep earthquakes only,5639,5639,100.0,515.9576857598865,534.74,607.0,700.9

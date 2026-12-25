@@ -1,0 +1,26 @@
+{
+  "experiment": "adaptive_uncertainty_stratified_by_neighbor_distance",
+  "created_utc": "2026-12-15T06:06:52.232050+00:00",
+  "input_file": "data\\processed\\model_dataset\\model_dataset.csv",
+  "development_years_only": [
+    2000,
+    2017
+  ],
+  "final_temporal_test_accessed": false,
+  "model": "Geographic KNN",
+  "neighbors": 5,
+  "split": "same 5-degree GroupShuffleSplit partition as previous experiment",
+  "random_states": [
+    42,
+    43
+  ],
+  "calibration_bins": "four quartiles of mean distance to five nearest training events",
+  "bin_boundaries_km": [
+    93.69151953362896,
+    159.07823694021334,
+    230.36015150880075
+  ],
+  "binning_features_available_at_prediction_time": true,
+  "quantile": "finite-sample order statistic ceil((n+1)*(1-alpha))",
+  "coverage_claim": "Exploratory adaptive spatial holdout assessment only; no guaranteed conditional or marginal coverage is claimed."
+}

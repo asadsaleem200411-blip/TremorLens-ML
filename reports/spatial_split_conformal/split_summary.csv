@@ -1,0 +1,4 @@
+split,rows,occupied_5deg_cells,year_min,year_max
+train,64719,643,2000,2017
+calibration,34100,215,2000,2017
+assessment,22229,215,2000,2017

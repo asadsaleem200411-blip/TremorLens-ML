@@ -1,0 +1,6 @@
+fold,training_target_records,training_target_min_km,training_target_max_km,training_target_median_km,training_target_q95_km,training_target_q99_km,validation_actual_max_km,validation_actual_above_training_max_count,validation_actual_above_training_q99_count,validation_prediction_max_km,validation_prediction_above_training_max_count
+1,96838,-2.261,700.9,33.0,353.7149999999994,596.3126000000001,669.6,0,63,514.1598736161062,0
+2,96838,-2.261,700.5,33.0,229.9,576.8630000000004,700.9,1,549,483.83800065601065,0
+3,96838,-2.261,700.9,33.0,325.6284999999989,596.1630000000005,678.0,0,66,535.6996780513563,0
+4,96839,-2.261,700.9,33.0,213.0,571.4657999999996,700.5,0,703,577.3790014691192,0
+5,96839,-1.77,700.9,33.0,300.0,594.4,691.6,0,99,593.9968900849153,0

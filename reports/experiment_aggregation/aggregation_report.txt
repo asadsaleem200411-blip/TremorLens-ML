@@ -1,0 +1,33 @@
+TREMORLENS ML - EXPERIMENT AGGREGATION REPORT
+============================================================
+Source: individual per-model CV result files.
+Only development-set CV results were read; final test was not accessed.
+
+BEST RESULTS (lower MAE is better)
+A    | random_forest        | 22.617014 km | 5 candidates | 5 folds
+AB   | random_forest        | 24.352323 km | 5 candidates | 5 folds
+ABC  | random_forest        | 24.419320 km | 5 candidates | 5 folds
+ABCD | random_forest        | 25.785377 km | 5 candidates | 5 folds
+A    | gradient_boosting    | 29.797305 km | 5 candidates | 5 folds
+ABC  | gradient_boosting    | 29.928407 km | 5 candidates | 5 folds
+ABCD | gradient_boosting    | 30.077929 km | 5 candidates | 5 folds
+A    | knn                  | 30.199733 km | 8 candidates | 5 folds
+AB   | gradient_boosting    | 31.158013 km | 5 candidates | 5 folds
+AB   | knn                  | 50.220977 km | 5 candidates | 5 folds
+ABC  | knn                  | 51.912991 km | 5 candidates | 5 folds
+ABCD | knn                  | 52.890025 km | 5 candidates | 5 folds
+
+Aggregated model runs: 12 (expected 12)
+Audit PASS: 12
+Audit CHECK: 0
+Audit FAIL: 0
+
+Interpretation: CV scores are not final-test metrics and do not measure
+error against independently verified true earthquake depths.
+Search candidate counts differ; feature-group comparisons are exploratory,
+not a perfectly controlled feature ablation.
+
+Created files:
+D:\Project 2\TremorLens-ML\reports\experiment_aggregation\all_experiments_best_model_comparison.csv
+D:\Project 2\TremorLens-ML\reports\experiment_aggregation\aggregation_audit.csv
+D:\Project 2\TremorLens-ML\reports\experiment_aggregation\all_experiments_all_cv_candidates.csv

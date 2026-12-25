@@ -1,0 +1,6 @@
+fold,train_records,validation_records,train_cells,validation_cells,overlapping_cells,train_depth_min_km,train_depth_median_km,train_depth_max_km,validation_depth_min_km,validation_depth_median_km,validation_depth_max_km
+1,96838,24210,858,213,0,-2.261,33.0,700.9,-1.77,34.0,669.6
+2,96838,24210,856,215,0,-2.261,33.0,700.5,-0.1,33.0,700.9
+3,96838,24210,856,215,0,-2.261,33.0,700.9,-0.553,30.6,678.0
+4,96839,24209,857,214,0,-2.261,33.0,700.9,-0.4,33.0,700.5
+5,96839,24209,857,214,0,-1.77,33.0,700.9,-2.261,30.0,691.6

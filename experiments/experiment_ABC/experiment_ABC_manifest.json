@@ -1,0 +1,94 @@
+{
+    "experiment": "ABC",
+    "dataset": "D:\\Project 2\\TremorLens-ML\\data\\processed\\temporal_split\\development.csv",
+    "dataset_records": 121048,
+    "feature_count": 14,
+    "numeric_features": [
+        "geo_x",
+        "geo_y",
+        "geo_z",
+        "magnitude",
+        "nst",
+        "gap",
+        "dmin",
+        "rms_model",
+        "horizontalError",
+        "magError",
+        "magNst"
+    ],
+    "categorical_features": [
+        "mag_type",
+        "locationSource",
+        "magSource"
+    ],
+    "cv_method": "TimeSeriesSplit",
+    "cv_folds": 5,
+    "search_method": "RandomizedSearchCV",
+    "search_iterations": 5,
+    "scoring": "neg_mean_absolute_error",
+    "random_state": 42,
+    "final_test_used": false,
+    "models": {
+        "random_forest": {
+            "best_cv_MAE_km": 24.419319914938132,
+            "best_parameters": {
+                "model__n_estimators": 300,
+                "model__min_samples_split": 2,
+                "model__min_samples_leaf": 1,
+                "model__max_features": 1.0,
+                "model__max_depth": 20
+            },
+            "search_iterations": 5,
+            "cv_folds": 5,
+            "model_path": "D:\\Project 2\\TremorLens-ML\\experiments\\experiment_ABC\\models\\random_forest_best.joblib",
+            "cv_results_path": "D:\\Project 2\\TremorLens-ML\\experiments\\experiment_ABC\\random_forest_cv_results.csv",
+            "duration_minutes": null,
+            "model_sha256": "fa8a35875cea309a580d1214372a8d0b30c4572ea011899eebf6cdaa15f9db89",
+            "cv_results_sha256": "18f00b381deebc91cb1cde7accf7c4950d50f9ae7b7a104050f0bcee61eb4755"
+        },
+        "gradient_boosting": {
+            "best_cv_MAE_km": 29.928406506471152,
+            "best_parameters": {
+                "model__subsample": 1.0,
+                "model__n_estimators": 200,
+                "model__min_samples_leaf": 15,
+                "model__max_depth": 5,
+                "model__loss": "huber",
+                "model__learning_rate": 0.07
+            },
+            "search_iterations": 5,
+            "cv_folds": 5,
+            "model_path": "D:\\Project 2\\TremorLens-ML\\experiments\\experiment_ABC\\models\\gradient_boosting_best.joblib",
+            "cv_results_path": "D:\\Project 2\\TremorLens-ML\\experiments\\experiment_ABC\\gradient_boosting_cv_results.csv",
+            "duration_minutes": null,
+            "model_sha256": "54cb5acc3c8a96e9af4587cff53dc1edcc787e1051f0ab6e64c8a0a2748e0b05",
+            "cv_results_sha256": "3e337c1037a88ab3ee2905ba406d2b0f4f289bf18f578f1d0d27bcba8ffd7cd4"
+        },
+        "knn": {
+            "best_cv_MAE_km": 51.9129905460549,
+            "best_parameters": {
+                "model__weights": "distance",
+                "model__p": 1,
+                "model__n_neighbors": 15,
+                "model__leaf_size": 30
+            },
+            "search_iterations": 5,
+            "cv_folds": 5,
+            "model_path": "D:\\Project 2\\TremorLens-ML\\experiments\\experiment_ABC\\models\\knn_best.joblib",
+            "cv_results_path": "D:\\Project 2\\TremorLens-ML\\experiments\\experiment_ABC\\knn_cv_results.csv",
+            "duration_minutes": 25.5552402416865,
+            "model_sha256": "eba559b2efda09812c38da3ead1f0739f24e9e870e4db7b8d0daa2c96e3f9f6c",
+            "cv_results_sha256": "14b46986e3463b625d992f755b6c7bb554ddd6e5d2ea68862e8eeb627355a4f1"
+        }
+    },
+    "completed_models": [
+        "random_forest",
+        "gradient_boosting",
+        "knn"
+    ],
+    "summary_path": "D:\\Project 2\\TremorLens-ML\\experiments\\experiment_ABC\\experiment_ABC_summary.csv",
+    "models_run_this_execution": [
+        "knn"
+    ],
+    "combined_cv_results_path": "D:\\Project 2\\TremorLens-ML\\experiments\\experiment_ABC\\experiment_ABC_all_cv_results.csv"
+}

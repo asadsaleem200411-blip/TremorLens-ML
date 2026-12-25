@@ -1,0 +1,32 @@
+{
+    "analysis": "Cell 14_00 nearest-neighbor support investigation",
+    "target_cell": "14_00",
+    "target_fold": 2,
+    "target_records": 2020,
+    "training_records": 96838,
+    "deep_threshold_km": 300.0,
+    "neighbor_counts": [
+        5,
+        10
+    ],
+    "radii_km": [
+        100,
+        250,
+        500,
+        1000
+    ],
+    "prediction_column": "predicted_depth_km",
+    "source_prediction_column": "predicted_depth_km",
+    "models_trained": false,
+    "final_test_accessed": false,
+    "original_datasets_modified": false,
+    "interpretation_warning": "Associations between local support and errors do not establish causation.",
+    "outputs": [
+        "per_event_neighbor_support.csv",
+        "local_radius_support.csv",
+        "rf_error_by_deep_support.csv",
+        "rf_error_by_nearest_neighbors.csv",
+        "rf_error_by_target_depth_group.csv",
+        "nearest_neighbor_depth_summary.csv"
+    ]
+}

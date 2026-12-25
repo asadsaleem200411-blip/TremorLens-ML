@@ -1,0 +1,88 @@
+{
+  "dataset": "data\\processed\\temporal_split\\development.csv",
+  "rows": 121048,
+  "occupied_spatial_cells": 1071,
+  "cell_size_degrees": 5.0,
+  "n_splits": 5,
+  "folds": [
+    {
+      "fold": 1,
+      "train_records": 96838,
+      "validation_records": 24210,
+      "train_cells": 858,
+      "validation_cells": 213,
+      "overlapping_cells": 0,
+      "train_depth_min_km": -2.261,
+      "train_depth_median_km": 33.0,
+      "train_depth_max_km": 700.9,
+      "validation_depth_min_km": -1.77,
+      "validation_depth_median_km": 34.0,
+      "validation_depth_max_km": 669.6
+    },
+    {
+      "fold": 2,
+      "train_records": 96838,
+      "validation_records": 24210,
+      "train_cells": 856,
+      "validation_cells": 215,
+      "overlapping_cells": 0,
+      "train_depth_min_km": -2.261,
+      "train_depth_median_km": 33.0,
+      "train_depth_max_km": 700.5,
+      "validation_depth_min_km": -0.1,
+      "validation_depth_median_km": 33.0,
+      "validation_depth_max_km": 700.9
+    },
+    {
+      "fold": 3,
+      "train_records": 96838,
+      "validation_records": 24210,
+      "train_cells": 856,
+      "validation_cells": 215,
+      "overlapping_cells": 0,
+      "train_depth_min_km": -2.261,
+      "train_depth_median_km": 33.0,
+      "train_depth_max_km": 700.9,
+      "validation_depth_min_km": -0.553,
+      "validation_depth_median_km": 30.6,
+      "validation_depth_max_km": 678.0
+    },
+    {
+      "fold": 4,
+      "train_records": 96839,
+      "validation_records": 24209,
+      "train_cells": 857,
+      "validation_cells": 214,
+      "overlapping_cells": 0,
+      "train_depth_min_km": -2.261,
+      "train_depth_median_km": 33.0,
+      "train_depth_max_km": 700.9,
+      "validation_depth_min_km": -0.4,
+      "validation_depth_median_km": 33.0,
+      "validation_depth_max_km": 700.5
+    },
+    {
+      "fold": 5,
+      "train_records": 96839,
+      "validation_records": 24209,
+      "train_cells": 857,
+      "validation_cells": 214,
+      "overlapping_cells": 0,
+      "train_depth_min_km": -1.77,
+      "train_depth_median_km": 33.0,
+      "train_depth_max_km": 700.9,
+      "validation_depth_min_km": -2.261,
+      "validation_depth_median_km": 30.0,
+      "validation_depth_max_km": 691.6
+    }
+  ],
+  "final_test_accessed": false,
+  "model_trained": false,
+  "checks": {
+    "each_cell_assigned_to_one_validation_fold": true,
+    "no_train_validation_cell_overlap": true,
+    "all_rows_assigned_to_validation_exactly_once": true,
+    "all_development_rows_accounted_for": true
+  },
+  "note": "GroupKFold holds out complete grid cells. It does not guarantee a geographic buffer between held-out cells and training cells. Adjacent cells may still be geographically close."
+}

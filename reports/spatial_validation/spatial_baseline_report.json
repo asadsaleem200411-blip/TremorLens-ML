@@ -1,0 +1,38 @@
+{
+    "validation_type": "5-fold spatial GroupKFold",
+    "input": "data\\processed\\temporal_split\\development.csv",
+    "development_records": 121048,
+    "spatial_grid_size_degrees": 5.0,
+    "occupied_spatial_cells": 1071,
+    "n_splits": 5,
+    "models": [
+        {
+            "model": "Global Median",
+            "total_oof_predictions": 121048,
+            "MAE_km": 50.80491746249422,
+            "Median_AE_km": 23.0,
+            "within_20km_pct": 40.910217434406185
+        },
+        {
+            "model": "Geographic KNN",
+            "total_oof_predictions": 121048,
+            "MAE_km": 35.360984758112494,
+            "Median_AE_km": 15.281000000000013,
+            "within_20km_pct": 57.69364219152733
+        }
+    ],
+    "global_median_method": "Median depth calculated from training records within each fold.",
+    "geographic_knn_method": "Arithmetic mean of the five geographically nearest training-event depths using Haversine distance.",
+    "knn_neighbors": 5,
+    "knn_metric": "haversine",
+    "final_test_accessed": false,
+    "model_trained": false,
+    "validation_assignments_exactly_once": true,
+    "outputs": {
+        "fold_metrics": "reports\\spatial_validation\\spatial_baseline_fold_metrics.csv",
+        "oof_predictions": "reports\\spatial_validation\\spatial_baseline_oof_predictions.csv",
+        "summary": "reports\\spatial_validation\\spatial_baseline_summary.csv",
+        "report": "reports\\spatial_validation\\spatial_baseline_report.json"
+    },
+    "duration_minutes": 0.14
+}

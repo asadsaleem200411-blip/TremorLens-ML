@@ -1,0 +1,21 @@
+{
+    "analysis": "Deep earthquake error versus depth and coverage",
+    "development_records": 121048,
+    "deep_event_records": 5639,
+    "deep_threshold_km": 300.0,
+    "local_radius_km": 250.0,
+    "earth_radius_km": 6371.0088,
+    "models_trained": false,
+    "hyperparameter_tuning": false,
+    "final_test_accessed": false,
+    "original_data_modified": false,
+    "outputs": [
+        "deep_event_support_details.csv",
+        "error_by_actual_depth.csv",
+        "error_by_nearest_training_distance.csv",
+        "depth_distance_cross_analysis.csv",
+        "error_by_local_support_availability.csv",
+        "error_by_local_depth_mismatch.csv"
+    ],
+    "method_note": "Local support uses only deep training events from other spatial folds. Comparisons are descriptive and do not establish causation."
+}

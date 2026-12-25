@@ -1,0 +1,26 @@
+{
+    "analysis": "Extreme spatial prediction error investigation",
+    "prediction_source": "reports\\spatial_validation\\experiment_A_random_forest_spatial_oof_predictions.csv",
+    "development_source": "data\\processed\\temporal_split\\development.csv",
+    "prediction_sha256": "f31ed9c7f6020feaff48252a082b702b8a3ba70241f4fced950887241c0f9303",
+    "development_sha256": "4f5d81cae68db1fd76af45498f979e650ec404a68945f2ecb6ad73ec4616879b",
+    "prediction_records": 121048,
+    "development_records": 121048,
+    "matched_development_records": 121048,
+    "unique_prediction_events": 121048,
+    "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    "deep_depth_threshold_km": 300,
+    "target_geographic_cell": "14_00",
+    "high_error_threshold_km": 100,
+    "top_extreme_records": 200,
+    "final_test_accessed": false,
+    "models_retrained": false,
+    "source_datasets_modified": false,
+    "output_directory": "reports\\extreme_spatial_error_investigation"
+}

@@ -1,0 +1,45 @@
+{
+  "experiment": "geographic_knn_individual_neighbor_diagnostics",
+  "created_utc": "2026-12-21T12:42:18.116255+00:00",
+  "input_file": "data\\processed\\model_dataset\\model_dataset.csv",
+  "reference_predictions_file": "reports\\adaptive_neighbor_uncertainty\\assessment_predictions_global_and_adaptive.csv",
+  "development_years_only": [
+    2000,
+    2017
+  ],
+  "final_temporal_test_accessed": false,
+  "model": "Geographic KNN",
+  "neighbors": 5,
+  "distance_metric": "haversine",
+  "earth_radius_km": 6371.0088,
+  "prediction": "unweighted arithmetic mean of five training-neighbour depths",
+  "spatial_grouping": "floor(latitude/5) + '_' + floor(longitude/5)",
+  "split": "same two-stage GroupShuffleSplit as adaptive_neighbor_uncertainty.py",
+  "random_states": [
+    42,
+    43
+  ],
+  "verification": {
+    "verified": true,
+    "reference_file": "reports\\adaptive_neighbor_uncertainty\\assessment_predictions_global_and_adaptive.csv",
+    "reproduced_assessment_rows": 22229,
+    "reference_assessment_rows": 22229,
+    "unmatched_event_ids": 0,
+    "event_ids_match": true,
+    "actual_depths_match": true,
+    "predictions_match": true,
+    "mean_neighbor_distances_match": true,
+    "max_absolute_prediction_difference_km": 0.0,
+    "max_absolute_mean_distance_difference_km": 4.547473508864641e-13,
+    "max_absolute_actual_depth_difference_km": 0.0,
+    "prediction_tolerance_km": 1e-08,
+    "distance_tolerance_km": 1e-08
+  },
+  "depth_range_quartiles": "Post-hoc assessment-only diagnostic groups; not prediction features.",
+  "limitations": [
+    "Neighbour-depth range is descriptive and is not a calibrated uncertainty interval.",
+    "The five neighbours are training catalogue events, not independently verified true depths.",
+    "Association between neighbour diagnostics and error does not establish causation.",
+    "Results apply to this one spatial assessment split only."
+  ]
+}

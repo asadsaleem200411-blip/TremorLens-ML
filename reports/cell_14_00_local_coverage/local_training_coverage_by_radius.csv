@@ -1,0 +1,5 @@
+radius_km,target_events,pooled_unique_training_events,pooled_deep_training_events,pooled_deep_percentage,median_local_training_count,median_local_deep_count,median_local_deep_percentage,target_events_with_zero_local_training
+100,2020,1429,550,38.488453463960816,0.0,0.0,1.8181818181818181,1238
+250,2020,4640,1076,23.189655172413794,176.0,13.0,76.27010271958008,312
+500,2020,6904,1971,28.548667439165705,2813.5,1058.0,36.538243538480565,0
+1000,2020,9038,2576,28.50188094711219,8087.0,2517.0,30.58185142838396,0

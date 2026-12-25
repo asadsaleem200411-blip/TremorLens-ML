@@ -1,0 +1,5 @@
+error_group,cells,deep_events,median_MAE_km,median_actual_depth_km,median_predicted_depth_km,median_nearest_deep_training_km,median_deep_support_100km,median_deep_support_250km,median_deep_support_500km
+Lowest error quartile,10,2889,91.68597703143124,425.14500000000004,380.9216091777861,61.52687992214484,50.5,65.0,95.5
+Lower-middle error quartile,9,577,162.59297143382926,396.6,173.16341245770656,181.43400572456068,7.0,44.0,44.0
+Upper-middle error quartile,9,491,313.8416207624264,511.40000000000003,98.14117501834855,181.8448555523978,10.0,23.0,36.0
+Highest error quartile,10,1598,450.23691537485604,579.3,118.77340294350495,280.98235253410996,1.5,7.0,31.0

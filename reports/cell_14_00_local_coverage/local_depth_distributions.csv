@@ -1,0 +1,6 @@
+group,records,deep_records,deep_percentage,mean_depth_km,median_depth_km,p10_depth_km,p25_depth_km,p75_depth_km,p90_depth_km,maximum_depth_km
+Training within 100 km,1429,550,38.488,262.121,154.9,10.0,35.0,530.69,591.36,700.5
+Training within 250 km,4640,1076,23.19,165.207,35.0,10.0,10.0,227.9,582.253,700.5
+Training within 500 km,6904,1971,28.549,188.486,38.75,10.0,12.015,489.615,572.01,700.5
+Training within 1000 km,9038,2576,28.502,187.318,42.235,10.0,15.0,478.468,562.16,700.5
+Cell 14_00 validation,2020,1312,64.95,383.245,515.15,14.868,180.948,571.625,600.0,700.9

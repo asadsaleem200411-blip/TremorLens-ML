@@ -1,0 +1,40 @@
+{
+  "analysis": "Random Forest prediction range and deep prediction compression diagnostics",
+  "development_records": 121048,
+  "spatial_oof_records": 121048,
+  "deep_oof_records": 5639,
+  "negative_actual_depths_retained": 11,
+  "zero_actual_depths_retained": 99,
+  "deep_threshold_km": 300.0,
+  "validation_folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "strict_spatial_cell_mismatches": 0,
+  "models_trained": false,
+  "hyperparameter_tuning_performed": false,
+  "final_test_accessed": false,
+  "original_data_modified": false,
+  "existing_oof_predictions_modified": false,
+  "notes": [
+    "All results use existing spatial out-of-fold predictions.",
+    "Negative and zero target depths are retained.",
+    "Prediction/actual ratios are calculated only where actual depth is positive.",
+    "Training target range is reconstructed by excluding the corresponding held-out spatial fold.",
+    "For a standard RandomForestRegressor, predictions are averages of training target values in tree leaves and therefore should lie within the training target range.",
+    "This is a range-level diagnostic, not a direct inspection of individual tree leaves.",
+    "Descriptive associations do not establish causation."
+  ],
+  "outputs": [
+    "prediction_distribution_overall.csv",
+    "prediction_distribution_by_actual_depth_band.csv",
+    "prediction_distribution_by_fold.csv",
+    "predicted_depth_range_counts.csv",
+    "deep_prediction_distribution_by_cell_min10.csv",
+    "training_target_range_by_fold.csv",
+    "diagnostic_manifest.json"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "analysis": "Deep prediction compression analysis",
+  "deep_threshold_km": 300.0,
+  "local_support_radius_km": 250.0,
+  "similar_depth_tolerance_km": 50.0,
+  "nearest_deep_training_k": 10,
+  "earth_radius_km": 6371.0088,
+  "development_records": 121048,
+  "spatial_oof_records": 121048,
+  "deep_oof_events": 5639,
+  "validation_folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "strict_cell_validation_mismatches": 0,
+  "final_test_accessed": false,
+  "models_trained": false,
+  "hyperparameter_tuning_performed": false,
+  "original_data_modified": false,
+  "existing_oof_predictions_modified": false,
+  "method_notes": [
+    "Training support is recomputed fold-by-fold, excluding all cells assigned to that validation fold.",
+    "Distances use haversine distance on latitude/longitude with the stated Earth radius.",
+    "Local depth medians describe training records only.",
+    "Actual validation depth is used retrospectively for depth bands and local-depth similarity grouping; it is never a model input.",
+    "Similar local depth is defined as absolute difference between actual validation depth and local deep-training median <= 50 km.",
+    "Nearest-10 median uses the nearest available deep training records, up to ten.",
+    "Associations are descriptive and do not establish causation."
+  ],
+  "inputs": [
+    "data\\processed\\temporal_split\\development.csv",
+    "reports\\spatial_validation\\experiment_A_random_forest_spatial_oof_predictions.csv",
+    "reports\\deep_spatial_oof_error_by_cell\\deep_event_support_details.csv"
+  ],
+  "outputs": [
+    "compression_by_depth_band.csv",
+    "compression_by_support_group.csv",
+    "compression_by_fold.csv",
+    "compression_manifest.json"
+  ]
+}

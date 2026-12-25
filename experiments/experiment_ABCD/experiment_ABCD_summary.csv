@@ -1,0 +1,4 @@
+experiment,model,best_cv_MAE_km,search_iterations,cv_folds,best_parameters,duration_minutes
+ABCD,random_forest,25.785376862113992,5,5,"""{'model__n_estimators': 100, 'model__min_samples_split': 10, 'model__min_samples_leaf': 4, 'model__max_features': 0.7, 'model__max_depth': 20}""",178.70285835663478
+ABCD,gradient_boosting,30.077928793498977,5,5,"""{'model__subsample': 1.0, 'model__n_estimators': 200, 'model__min_samples_leaf': 15, 'model__max_depth': 5, 'model__loss': 'huber', 'model__learning_rate': 0.07}""",14.62132906516393
+ABCD,knn,52.89002480238611,5,5,"""{'model__weights': 'distance', 'model__p': 1, 'model__n_neighbors': 10, 'model__leaf_size': 50}""",26.131605299313865

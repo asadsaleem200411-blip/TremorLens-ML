@@ -1,0 +1,16 @@
+{
+  "verified": true,
+  "reference_file": "reports\\adaptive_neighbor_uncertainty\\assessment_predictions_global_and_adaptive.csv",
+  "reproduced_assessment_rows": 22229,
+  "reference_assessment_rows": 22229,
+  "unmatched_event_ids": 0,
+  "event_ids_match": true,
+  "actual_depths_match": true,
+  "predictions_match": true,
+  "mean_neighbor_distances_match": true,
+  "max_absolute_prediction_difference_km": 0.0,
+  "max_absolute_mean_distance_difference_km": 4.547473508864641e-13,
+  "max_absolute_actual_depth_difference_km": 0.0,
+  "prediction_tolerance_km": 1e-08,
+  "distance_tolerance_km": 1e-08
+}

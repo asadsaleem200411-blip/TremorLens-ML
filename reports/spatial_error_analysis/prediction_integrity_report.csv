@@ -1,0 +1,8 @@
+validation,model,records,unique_event_ids,duplicate_event_ids,negative_absolute_errors,missing_predictions,non_finite_predictions,supplied_error_records_checked,maximum_supplied_error_difference_km
+100 km Buffer,Geographic KNN,121048,121048,0,0,0,0,121048,0.0
+100 km Buffer,Random Forest A,121048,121048,0,0,0,0,121048,0.0
+250 km Buffer,Geographic KNN,121048,121048,0,0,0,0,121048,0.0
+250 km Buffer,Random Forest A,121048,121048,0,0,0,0,121048,0.0
+Unbuffered,Geographic KNN,121048,121048,0,0,0,0,0,
+Unbuffered,Global Median,121048,121048,0,0,0,0,0,
+Unbuffered,Random Forest A,121048,121048,0,0,0,0,121048,0.0

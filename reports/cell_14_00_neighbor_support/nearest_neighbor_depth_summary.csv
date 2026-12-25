@@ -1,0 +1,7 @@
+neighbor_count,target_group,records,median_neighbor_depth_km,mean_neighbor_depth_km,p10_neighbor_depth_km,p90_neighbor_depth_km
+5,All target events,2020,422.17,407.68224257425743,91.9,627.5
+5,Deep target events,1312,574.1,528.0029268292684,363.3,630.1
+5,Non-deep target events,708,194.6,184.71509887005652,33.0,350.0
+10,All target events,2020,513.1500000000001,405.893698019802,87.45,623.215
+10,Deep target events,1312,574.85,529.1127782012196,370.20000000000005,623.215
+10,Non-deep target events,708,186.74,177.55551553672316,36.184,363.55

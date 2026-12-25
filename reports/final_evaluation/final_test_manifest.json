@@ -1,0 +1,59 @@
+{
+    "evaluation": "final_temporal_test",
+    "evaluation_started_utc": "2026-12-24T05:05:17.747987+00:00",
+    "evaluation_completed_utc": "2026-12-24T05:05:26.773883+00:00",
+    "dataset_version": "temporal_split_v1",
+    "development_records": 121048,
+    "final_test_records": 66932,
+    "final_test_period": {
+        "start": "2018-01-01 00:40:47.760000+00:00",
+        "end": "2026-10-24 04:12:05.337000+00:00"
+    },
+    "development_sha256": "4f5d81cae68db1fd76af45498f979e650ec404a68945f2ecb6ad73ec4616879b",
+    "final_test_sha256": "35939ee716c503ad8d98ae01cc87321902e984a7ecabab17bc8d02d97c87eae3",
+    "model": "Experiment A Random Forest",
+    "model_path": "experiments\\experiment_A\\models\\random_forest_best.joblib",
+    "model_sha256": "97177ad86e3d027599b8d2406b03463586dd0f493836e13b2559b70de4423745",
+    "features": [
+        "geo_x",
+        "geo_y",
+        "geo_z",
+        "magnitude",
+        "mag_type"
+    ],
+    "model_parameters": {
+        "model__bootstrap": true,
+        "model__categorical_features": null,
+        "model__ccp_alpha": 0.0,
+        "model__criterion": "squared_error",
+        "model__max_depth": 20,
+        "model__max_features": 0.7,
+        "model__max_leaf_nodes": null,
+        "model__max_samples": null,
+        "model__min_impurity_decrease": 0.0,
+        "model__min_samples_leaf": 4,
+        "model__min_samples_split": 5,
+        "model__min_weight_fraction_leaf": 0.0,
+        "model__monotonic_cst": null,
+        "model__n_estimators": 100,
+        "model__n_jobs": 1,
+        "model__oob_score": false,
+        "model__random_state": 42,
+        "model__verbose": 0,
+        "model__warm_start": false
+    },
+    "baselines": {
+        "global_median_depth_km": 33.0,
+        "regional_grid_size_degrees": 5,
+        "regional_fallback_records": 234,
+        "geographic_knn_neighbors": 5,
+        "geographic_knn_metric": "haversine"
+    },
+    "deep_event_threshold_km": 300.0,
+    "final_test_accessed": true,
+    "model_fitting_on_final_test": false,
+    "hyperparameter_tuning_on_final_test": false,
+    "uncertainty_calibration_on_final_test": false,
+    "metrics_file": "reports\\final_evaluation\\final_test_metrics.csv",
+    "predictions_file": "reports\\final_evaluation\\final_test_predictions.csv"
+}

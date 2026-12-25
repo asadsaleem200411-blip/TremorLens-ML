@@ -1,0 +1,4 @@
+nominal_coverage_pct,calibration_n,interval_half_width_km,interval_width_km,interpretation
+80.0,121048,53.604,107.208,Descriptive only: same OOF records calibrate and assess.
+90.0,121048,94.94000000000001,189.88000000000002,Descriptive only: same OOF records calibrate and assess.
+95.0,121048,133.79399999999998,267.58799999999997,Descriptive only: same OOF records calibrate and assess.

@@ -1,0 +1,28 @@
+{
+    "development_records": 121048,
+    "spatial_oof_records": 121048,
+    "validation_folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    "geographic_cells": 1071,
+    "deep_threshold_km": 300.0,
+    "deep_oof_records": 5639,
+    "deep_oof_MAE_km": 207.63009745754457,
+    "deep_oof_median_absolute_error_km": 203.8511545813012,
+    "deep_oof_mean_signed_error_km": -201.9113364912362,
+    "deep_oof_underprediction_percentage": 88.7036708636283,
+    "support_radius_km": 250.0,
+    "events_without_local_deep_support": 890,
+    "percentage_without_local_deep_support": 15.782940237630786,
+    "models_trained": false,
+    "hyperparameter_tuning_performed": false,
+    "final_test_accessed": false,
+    "predictions_source": "reports\\spatial_validation\\experiment_A_random_forest_spatial_oof_predictions.csv",
+    "development_source": "data\\processed\\temporal_split\\development.csv",
+    "cell_definition": "floor(latitude / 5) + 18; floor(longitude / 5) + 36",
+    "fold_specific_training_support": true
+}

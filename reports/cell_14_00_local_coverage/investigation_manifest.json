@@ -1,0 +1,17 @@
+{
+    "target_cell": "14_00",
+    "target_fold": 2,
+    "target_records": 2020,
+    "training_records": 96838,
+    "deep_target_records": 1312,
+    "distance_thresholds_km": [
+        100,
+        250,
+        500,
+        1000
+    ],
+    "final_test_accessed": false,
+    "models_trained": false,
+    "original_data_modified": false,
+    "method": "Haversine BallTree; training events reconstructed from existing spatial OOF fold assignments."
+}
