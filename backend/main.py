@@ -21,13 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-MODEL_PATH = (
-    PROJECT_ROOT
-    / "experiments"
-    / "experiment_A"
-    / "models"
-    / "random_forest_best.joblib"
-)
+MODEL_PATH = PROJECT_ROOT / 'artifacts' / 'random_forest_best_compressed.joblib'
 
 EARTHQUAKE_DATA_PATH = (
     PROJECT_ROOT
