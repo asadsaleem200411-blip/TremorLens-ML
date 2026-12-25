@@ -78,28 +78,3 @@ export async function checkApiReadiness() {
 export async function getCacheStats() {
   return request('/cache/stats')
 }
-
-
-export async function getEarthquakeMapData(filters = {}, options = {}) {
-  const params = new URLSearchParams()
-
-  for (const key of [
-    'min_magnitude',
-    'max_magnitude',
-    'min_depth',
-    'max_depth',
-    'limit',
-  ]) {
-    const value = filters[key]
-
-    if (value !== undefined && value !== null && value !== '') {
-      params.set(key, String(value))
-    }
-  }
-
-  const query = params.toString()
-
-  return request(`/earthquakes/map${query ? `?${query}` : ''}`, {
-    signal: options.signal,
-  })
-}

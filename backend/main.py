@@ -7,7 +7,6 @@ import threading
 import time
 import uuid
 from collections import OrderedDict
-from functools import lru_cache
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -15,22 +14,13 @@ from typing import Any
 import joblib
 import pandas as pd
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = PROJECT_ROOT / 'artifacts' / 'random_forest_best_compressed.joblib'
-
-EARTHQUAKE_DATA_PATH = (
-    PROJECT_ROOT
-    / "data"
-    / "processed"
-    / "model_dataset"
-    / "model_dataset.csv"
-)
-
 
 load_dotenv(PROJECT_ROOT / ".env")
 
@@ -254,140 +244,6 @@ if os.getenv("ENABLE_CACHE_ADMIN", "false").strip().lower() == "true":
         return {"status": "cleared", "message": "Prediction cache cleared."}
 
 
-
-
-@lru_cache(maxsize=1)
-def load_map_dataset() -> pd.DataFrame:
-    """Load the catalogue fields needed by the read-only earthquake map."""
-    if not EARTHQUAKE_DATA_PATH.is_file():
-        raise FileNotFoundError(
-            f"Earthquake map dataset not found: {EARTHQUAKE_DATA_PATH}"
-        )
-
-    columns = [
-        "event_id",
-        "event_time",
-        "latitude",
-        "longitude",
-        "depth_km",
-        "magnitude",
-        "place",
-    ]
-    data = pd.read_csv(
-        EARTHQUAKE_DATA_PATH,
-        usecols=columns,
-        low_memory=False,
-    )
-
-    for column in ("latitude", "longitude", "depth_km", "magnitude"):
-        data[column] = pd.to_numeric(data[column], errors="coerce")
-
-    data = data.dropna(subset=["latitude", "longitude", "magnitude"])
-    data = data[
-        data["latitude"].between(-90, 90)
-        & data["longitude"].between(-180, 180)
-    ]
-
-    return data
-
-
-@app.get("/earthquakes/map")
-@app.get("/api/v1/earthquakes/map")
-def earthquake_map(
-    min_magnitude: float | None = Query(default=None, ge=-2, le=10),
-    max_magnitude: float | None = Query(default=None, ge=-2, le=10),
-    min_depth: float | None = Query(default=None, ge=-10, le=1000),
-    max_depth: float | None = Query(default=None, ge=-10, le=1000),
-    limit: int = Query(default=1500, ge=100, le=5000),
-):
-    """Return a bounded, deterministic sample of real catalogue events."""
-    if (
-        min_magnitude is not None
-        and max_magnitude is not None
-        and min_magnitude > max_magnitude
-    ):
-        raise HTTPException(
-            status_code=422,
-            detail="Minimum magnitude cannot exceed maximum magnitude.",
-        )
-
-    if (
-        min_depth is not None
-        and max_depth is not None
-        and min_depth > max_depth
-    ):
-        raise HTTPException(
-            status_code=422,
-            detail="Minimum depth cannot exceed maximum depth.",
-        )
-
-    try:
-        data = load_map_dataset()
-    except FileNotFoundError as exc:
-        logger.error("%s", exc)
-        raise HTTPException(
-            status_code=503,
-            detail="Earthquake catalogue data is unavailable.",
-        ) from exc
-    except Exception as exc:
-        logger.exception("Could not load earthquake map dataset.")
-        raise HTTPException(
-            status_code=500,
-            detail="Earthquake catalogue data could not be loaded.",
-        ) from exc
-
-    filtered = data
-
-    if min_magnitude is not None:
-        filtered = filtered[filtered["magnitude"] >= min_magnitude]
-    if max_magnitude is not None:
-        filtered = filtered[filtered["magnitude"] <= max_magnitude]
-    if min_depth is not None:
-        filtered = filtered[
-            filtered["depth_km"].notna()
-            & (filtered["depth_km"] >= min_depth)
-        ]
-    if max_depth is not None:
-        filtered = filtered[
-            filtered["depth_km"].notna()
-            & (filtered["depth_km"] <= max_depth)
-        ]
-
-    matched_events = len(filtered)
-    sampled = matched_events > limit
-
-    if sampled:
-        filtered = filtered.sample(n=limit, random_state=42)
-
-    result = filtered[
-        [
-            "event_id",
-            "event_time",
-            "latitude",
-            "longitude",
-            "depth_km",
-            "magnitude",
-            "place",
-        ]
-    ].copy()
-
-    result = result.astype(object).where(pd.notna(result), None)
-
-    return {
-        "dataset": "TremorLens ML earthquake catalogue",
-        "dataset_valid_coordinate_rows": len(data),
-        "matched_events": matched_events,
-        "returned_events": len(result),
-        "sampled": sampled,
-        "limit": limit,
-        "filters": {
-            "min_magnitude": min_magnitude,
-            "max_magnitude": max_magnitude,
-            "min_depth": min_depth,
-            "max_depth": max_depth,
-        },
-        "events": result.to_dict(orient="records"),
-    }
 
 
 @app.post("/predict", response_model=PredictionResponse)
