@@ -1,4 +1,3 @@
-
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
@@ -78,19 +77,14 @@ def get_features(experiment):
             f"Unknown experiment: {experiment}"
         )
 
-    numeric = []
-    categorical = []
-
-    for group in EXPERIMENTS[experiment]:
-
-        numeric.extend(
-            FEATURE_GROUPS[group]["numeric"]
-        )
-
-        categorical.extend(
-            FEATURE_GROUPS[group]["categorical"]
-        )
-
+    groups = [
+        FEATURE_GROUPS[group]
+        for group in EXPERIMENTS[experiment]
+    ]
+    numeric = [feature for group in groups for feature in group["numeric"]]
+    categorical = [
+        feature for group in groups for feature in group["categorical"]
+    ]
     return numeric, categorical
 
 
