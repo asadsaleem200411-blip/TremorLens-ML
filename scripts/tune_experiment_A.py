@@ -52,8 +52,8 @@ SCORING = "neg_mean_absolute_error"
 
 WORKING_MEMORY_MB = 128
 
-# Run Random Forest only.
-# KNN has already been completed and saved.
+# Run Gradient Boosting only in this execution.
+# Previously saved KNN and Random Forest results remain in the summary.
 MODELS_TO_RUN = [
     "gradient_boosting",
 ]
