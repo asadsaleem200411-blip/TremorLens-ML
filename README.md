@@ -97,6 +97,34 @@ For events deeper than 300 km:
 
 Final evaluation outputs and audit information are in `reports/final_evaluation/`. Development validation, spatial validation and final temporal evaluation are separate stages.
 
+## Verify the Project 2 scikit-learn workflow
+
+Run these commands from the repository root. The development and final-test CSV files are excluded from Git, so place the prepared local split files under `data/processed/temporal_split/` first. Keep the split manifest with them. The final evaluation also requires the saved Random Forest pipeline at `experiments/experiment_A/models/random_forest_best.joblib`.
+
+Install the project dependencies if needed:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Run the cross-validated hyperparameter search on the development split:
+
+```powershell
+python scripts/tune_experiment_A.py
+```
+
+This script uses `RandomizedSearchCV` with five `TimeSeriesSplit` folds and saves search results and a joblib model under `experiments/experiment_A/`. Its current `MODELS_TO_RUN` setting selects Gradient Boosting. To regenerate the Random Forest pipeline used by the final evaluation, set `MODELS_TO_RUN` to `["random_forest"]` before running the script.
+
+Run the held-out final-test evaluation:
+
+```powershell
+python scripts/evaluate_final_test.py
+```
+
+The evaluation script reloads `random_forest_best.joblib` with joblib, verifies its feature names, scores the held-out final-test split, and writes metrics, predictions, and an evaluation manifest to `reports/final_evaluation/`. The final-test split is used for evaluation only; it is not used to fit or tune the model.
+
+The corresponding implementation is in [`ml/model_pipeline.py`](ml/model_pipeline.py), [`scripts/tune_experiment_A.py`](scripts/tune_experiment_A.py), and [`scripts/evaluate_final_test.py`](scripts/evaluate_final_test.py).
+
 ## Backend
 
 The FastAPI backend is implemented in `backend/main.py`.
