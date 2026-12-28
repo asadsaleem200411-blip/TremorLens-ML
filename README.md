@@ -149,6 +149,20 @@ The default API base URL is `http://127.0.0.1:8000/api/v1`.
 
 To configure another backend, create `frontend-app/.env` and set `VITE_API_URL=http://127.0.0.1:8000/api/v1`. Replace this value with the actual backend URL when necessary. Never put secrets in frontend environment variables.
 
+### Lint, build, and troubleshoot the frontend
+
+From the repository root, install frontend dependencies and run the checks:
+
+```powershell
+cd frontend-app
+npm install
+npm run lint
+npm run build
+```
+
+If the frontend cannot reach the backend, make sure the API is running at `http://127.0.0.1:8000` and that `http://127.0.0.1:8000/api/v1/ready` reports `ready`. Check that `frontend-app/.env` sets `VITE_API_URL` to the backend base URL ending in `/api/v1`. Restart `npm run dev` after changing `.env`, since Vite reads environment variables when it starts.
+
+
 ## Setup
 
 Use Windows PowerShell from the project root.
