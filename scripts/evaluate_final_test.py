@@ -26,8 +26,7 @@ SPLIT_DIR = ROOT / "data" / "processed" / "temporal_split"
 MANIFEST_PATH = SPLIT_DIR / "temporal_split_manifest.json"
 
 MODEL_PATH = (
-    ROOT / "experiments" / "experiment_A"
-    / "models" / "random_forest_best.joblib"
+    ROOT / "artifacts" / "random_forest_best_compressed.joblib"
 )
 
 OUTPUT_DIR = ROOT / "reports" / "final_evaluation"
